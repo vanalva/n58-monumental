@@ -1,0 +1,23 @@
+<!doctype html><html lang="es" data-site><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>N58 · mockups</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../ui.css">
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;cursor:grab;touch-action:none;transition:opacity .28s}canvas.off{opacity:0}
+.ui{position:fixed;z-index:2;transition:opacity .3s,visibility .3s}.clean .ui{opacity:0;visibility:hidden}.clean,.clean canvas{cursor:none}
+.bar-top{top:0;left:0;right:0;background:linear-gradient(#0b0d0eee,#0b0d0e00)}select.field{background:var(--bg);max-width:220px}label{display:flex;gap:8px;align-items:center;padding:0 6px}input[type=range]{accent-color:var(--lime);width:110px}
+#scenes{left:0;right:0;bottom:0;display:flex;gap:12px;justify-content:center;padding:44px var(--gut) 16px;background:linear-gradient(#0b0d0e00,#0b0d0ef0)}
+#scenes button,#pieces button:not(#add){background:none;border:0;padding:0;text-align:left;display:grid;gap:6px;align-content:start;font-size:clamp(15px,.8vw,21px)}#scenes button{width:clamp(130px,10vw,260px)}#scenes img,#pieces .pic{width:100%;display:block;border-radius:6px;outline:2px solid #ffffff59;object-fit:cover;background:var(--ink)}#scenes img{aspect-ratio:16/8}
+@media(hover:hover){#scenes button:hover img,#pieces button:hover .pic{outline-color:var(--cream)}}[aria-pressed=true]>img,[aria-pressed=true]>.pic{outline:3px solid var(--lime)!important}
+#pieces{right:0;top:clamp(72px,4vw,100px);bottom:clamp(176px,10vw,250px);width:clamp(190px,11vw,260px);overflow:auto;padding:8px 20px 8px 8px;display:grid;gap:14px;align-content:start;scrollbar-width:thin;scrollbar-color:#475052 transparent}#pieces button{text-shadow:0 1px 6px #000;overflow-wrap:anywhere}#pieces #add{white-space:normal;text-align:center;text-shadow:none}
+#msg{left:50%;top:80px;transform:translateX(-50%);background:var(--ink);padding:12px 18px;border-radius:6px}#msg:empty{display:none}
+@media(max-width:1000px){
+.bar-top .sp{flex-basis:100%;height:0}.bar-top label,#clean{display:none}
+#pieces,#scenes{top:auto;left:0;right:0;width:auto;display:flex;gap:10px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;background:var(--bg);scrollbar-width:none}
+#pieces{bottom:0;height:128px;padding:8px var(--gut) 12px}#scenes{bottom:128px;height:126px;padding:12px var(--gut) 6px}#scenes button,#pieces button:not(#add){flex:none;width:138px;font-size:14px;line-height:1.15}#pieces .pic{height:74px}#pieces.thin .pic{height:22px}#pieces #add{align-self:start}
+.clean canvas{top:50%!important}}
+@media(max-width:1000px) and (max-height:520px){#pieces{height:84px;padding-block:6px}#scenes{display:none}#pieces button:not(#add){font-size:0}}
+</style></head><body><canvas id="c"></canvas>
+<nav class="bar-top ui" aria-label="Secciones"><a class="home" href="../" aria-label="Inicio"><img src="../home/logo.svg" alt="N58"></a><a class="btn chip" href="../comercial/">Comercial</a><a class="btn chip" href="../plantillas/">Plantillas</a><a class="btn chip" href="../mockups/" aria-current="page">Mockups</a><span class="sp"></span>
+<select id="fit" class="field" aria-label="Ajuste en la pantalla principal"><option value="completo">16:9 sin deformar</option><option value="estirar">Estirado a 50 × 20 m</option><option value="recortar">Recortar</option></select>
+<label>Brillo <input id="gain" type="range" min="0.4" max="1.8" step="0.05" value="1"></label><button id="tour" class="btn chip" aria-pressed="false">Recorrido</button><button id="clean" class="btn chip">Presentar</button></nav>
+<nav id="pieces" class="ui" aria-label="Piezas"></nav><nav id="scenes" class="ui" aria-label="Lugares"></nav><div id="msg" class="ui" role="status"></div>
+<script type="module" src="../estadio.js"></script></body></html>
