@@ -1,0 +1,20 @@
+<!doctype html><html lang="es" data-site><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>N58 · vertical</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../app.css"><style>
+.seg{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.wall{display:grid;gap:clamp(14px,1.6vw,30px);padding:8px var(--gut) 40px;justify-content:center;grid-template-columns:repeat(var(--cols),minmax(0,var(--w)))}
+.wall.tv{--cols:2;--w:calc((100dvh - 190px)*9/16);column-gap:clamp(44px,4vw,80px)}.wall.historias{--cols:5;--w:260px}.wall.posts{--cols:3;--w:330px}
+.item{display:grid;gap:10px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in;font:inherit}
+.frame{position:relative;overflow:hidden;background:var(--ink);border-radius:10px;outline:2px solid var(--line);transition:outline-color .2s}.tv .frame{border-radius:14px;outline:10px solid #050607;box-shadow:0 0 0 12px var(--line)}
+.frame video{display:block;width:100%;height:auto}
+.item span{font-size:clamp(15px,.9vw,20px);color:#cfc4bf}.item span b{color:var(--cream);font-weight:600}
+.tv .item span{margin-top:12px}
+@media(hover:hover){.item:hover .frame{outline-color:var(--lime)}.tv .item:hover .frame{outline-color:#050607;box-shadow:0 0 0 12px var(--lime)}}
+.item:focus-visible{outline:0}.item:focus-visible .frame{outline-color:var(--lime)}
+.note{padding:0 var(--gut);text-align:center;color:#cfc4bf;font-size:clamp(15px,.9vw,19px);margin:4px 0 14px}
+.big{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0b0d0ef2;padding:64px 70px 24px}.big[hidden]{display:none}
+.big video{max-height:calc(100dvh - 120px);max-width:100%;width:auto;border-radius:10px;outline:2px solid var(--line)}
+.big figcaption{margin-top:12px;text-align:center;color:#cfc4bf}.big figure{display:grid;justify-items:center}
+.big .x{position:absolute;top:14px;right:var(--gut)}.big .prev,.big .next{position:absolute;top:50%;translate:0 -50%}.big .prev{left:var(--gut)}.big .next{right:var(--gut)}
+@media(max-width:1000px){.wall.historias{--cols:3;--w:1fr}.wall.posts{--cols:3;--w:1fr}.wall.tv{--w:calc((100dvh - 230px)*9/16)}}
+@media(max-width:620px){.wall.historias,.wall.tv{--cols:2;--w:1fr}.wall.posts{--cols:2;--w:1fr}.big{padding:60px 10px 90px}.big .prev,.big .next{top:auto;bottom:18px;translate:none}}
+</style></head><body><div id="root"></div><script type="module" src="../vertical.js"></script></body></html>
